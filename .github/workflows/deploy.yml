@@ -56,7 +56,7 @@ jobs:
   publish-release:
     if: github.repository_owner == 'entur' && github.event_name == 'push'
     name: Publish release to maven central
-    uses: entur/gha-maven-central/.github/workflows/maven-publish.yml@v1.3.1
+    uses: entur/gha-maven-central/.github/workflows/maven-publish.yml@v1.4.0
     secrets: inherit
     with:
       java_distribution: temurin
