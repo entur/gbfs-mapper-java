@@ -1,8 +1,0 @@
-{
-  "extends": [
-    "github>entur/ror-renovate-config",
-    "group:allNonMajor",
-    "schedule:weekly"
-  ],
-  "timezone": "Europe/Oslo"
-}
