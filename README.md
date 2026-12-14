@@ -37,3 +37,19 @@ in version 3.x of `geofencing_zones.json`. It used to be the case that
 while a counterclockwise order defines the area outside the polygon".
 
 However, polygons are mapped as is, without regards to changes in semantics.
+
+## Releasing
+
+[![Maven Central](https://img.shields.io/maven-central/v/org.entur.gbfs/gbfs-mapper-java)](https://central.sonatype.com/artifact/org.entur.gbfs/gbfs-mapper-java)
+
+Pushes to `master` only build. To publish a release to Maven Central, open
+[Actions > Release to Maven Central](https://github.com/entur/gbfs-mapper-java/actions/workflows/release.yml),
+click **Run workflow** and choose the increment:
+
+| From `1.2.3-SNAPSHOT` | Releases | Next version |
+|---|---|---|
+| `patch` (default) | 1.2.3 | 1.2.4-SNAPSHOT |
+| `minor` | 1.3.0 | 1.3.1-SNAPSHOT |
+| `major` | 2.0.0 | 2.0.1-SNAPSHOT |
+
+The workflow commits both versions to `master` and tags the release. Do not change the version in `pom.xml` by hand.

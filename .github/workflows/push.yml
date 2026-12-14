@@ -1,4 +1,6 @@
-name: Build and Deploy Maven Central
+name: Build
+
+# Builds and tests only. Release with the "Release to Maven Central" workflow (release.yml).
 on:
   push:
     branches:
@@ -7,10 +9,6 @@ on:
     branches:
       - master
 env:
-    SONATYPE_GPG_KEY_BASE64: ${{ secrets.SONATYPE_GPG_KEY_BASE64 }}
-    SONATYPE_USERNAME: ${{ secrets.SONATYPE_USERNAME }}
-    SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
-    SONATYPE_GPG_KEY_PASSWORD: ${{ secrets.SONATYPE_GPG_KEY_PASSWORD }}
     NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 jobs:
   maven-package:
@@ -53,14 +51,3 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           path: target/*.jar
-  publish-release:
-    if: github.repository_owner == 'entur' && github.event_name == 'push'
-    name: Publish release to maven central
-    uses: entur/gha-maven-central/.github/workflows/maven-publish.yml@v1.4.0
-    secrets: inherit
-    with:
-      java_distribution: temurin
-      push_to_repo: true
-      snapshot: false
-
-
